@@ -1,0 +1,106 @@
+{
+  "ebook": {
+    "01_photo_slide_deck.pdf": {
+      "in_bytes": 5014308,
+      "out_bytes": 41548,
+      "ms": 101.0
+    },
+    "02_color_scanned_doc.pdf": {
+      "in_bytes": 6704765,
+      "out_bytes": 15968,
+      "ms": 107.0
+    },
+    "03_bw_scanned_book.pdf": {
+      "in_bytes": 6527903,
+      "out_bytes": 16616,
+      "ms": 59.2
+    },
+    "04_screenshots_charts.pdf": {
+      "in_bytes": 153122,
+      "out_bytes": 5493,
+      "ms": 5.4
+    },
+    "05_office_vector_bloated.pdf": {
+      "in_bytes": 632873,
+      "out_bytes": 7319,
+      "ms": 4.2
+    },
+    "06_mixed_report.pdf": {
+      "in_bytes": 3983127,
+      "out_bytes": 24940,
+      "ms": 68.5
+    },
+    "07_text_heavy.pdf": {
+      "in_bytes": 11375715,
+      "out_bytes": 1358135,
+      "ms": 287.9
+    },
+    "08_image_mockups.pdf": {
+      "in_bytes": 3349573,
+      "out_bytes": 66991,
+      "ms": 36.5
+    },
+    "09_scan_a.pdf": {
+      "in_bytes": 12949870,
+      "out_bytes": 248923,
+      "ms": 367.7
+    },
+    "10_scan_b.pdf": {
+      "in_bytes": 4654347,
+      "out_bytes": 182071,
+      "ms": 201.3
+    }
+  },
+  "screen": {
+    "01_photo_slide_deck.pdf": {
+      "in_bytes": 5014308,
+      "out_bytes": 14290,
+      "ms": 79.2
+    },
+    "02_color_scanned_doc.pdf": {
+      "in_bytes": 6704765,
+      "out_bytes": 16276,
+      "ms": 105.6
+    },
+    "03_bw_scanned_book.pdf": {
+      "in_bytes": 6527903,
+      "out_bytes": 16616,
+      "ms": 58.3
+    },
+    "04_screenshots_charts.pdf": {
+      "in_bytes": 153122,
+      "out_bytes": 5493,
+      "ms": 5.5
+    },
+    "05_office_vector_bloated.pdf": {
+      "in_bytes": 632873,
+      "out_bytes": 7319,
+      "ms": 4.2
+    },
+    "06_mixed_report.pdf": {
+      "in_bytes": 3983127,
+      "out_bytes": 13697,
+      "ms": 67.3
+    },
+    "07_text_heavy.pdf": {
+      "in_bytes": 11375715,
+      "out_bytes": 1339709,
+      "ms": 266.9
+    },
+    "08_image_mockups.pdf": {
+      "in_bytes": 3349573,
+      "out_bytes": 30927,
+      "ms": 38.3
+    },
+    "09_scan_a.pdf": {
+      "in_bytes": 12949870,
+      "out_bytes": 231887,
+      "ms": 347.7
+    },
+    "10_scan_b.pdf": {
+      "in_bytes": 4654347,
+      "out_bytes": 175877,
+      "ms": 191.4
+    }
+  }
+}

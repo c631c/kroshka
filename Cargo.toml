@@ -1,0 +1,74 @@
+[package]
+name = "kroshka"
+version = "0.3.0"
+edition = "2024"
+description = "Ultra-fast Rust and WebAssembly PDF compressor with pure-Rust SIMD JPX RDOQ (JPEG 2000), Wavelet Basis-Pursuit MRC inpainting, JBIG2 monotonic seam-carving & MSA refinement, mixed 1+2-byte VLC-CMap TrueType composite-glyph grammar coding, and compressed object streams"
+license = "MIT"
+
+[lib]
+name = "kroshka"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "kroshka"
+path = "src/main.rs"
+required-features = ["cli"]
+
+[features]
+default = ["cli", "ultra"]
+cli = ["dep:clap", "media"]
+media = ["dep:image", "dep:crc32fast", "dep:zip", "dep:tiff"]
+ultra = ["dep:zopfli"]
+
+[dependencies]
+anyhow = "1.0"
+blake3 = "1.5"
+clap = { version = "4.5", features = ["derive"], optional = true }
+fast_image_resize = "5.1"
+flate2 = "1.0"
+imagequant = { version = "4.3", default-features = false }
+lopdf = { version = "0.35", default-features = false, features = ["nom_parser"] }
+zopfli = { version = "0.8", optional = true }
+zune-jpeg = "0.4"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+imagequant = { version = "4.3", features = ["threads"] }
+libdeflater = "1.22"
+rayon = "1.10"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "bmp", "tiff", "gif"], optional = true }
+crc32fast = { version = "1.4", optional = true }
+tiff = { version = "0.11", default-features = false, features = ["deflate"], optional = true }
+zip = { version = "2.2", default-features = false, features = ["deflate"], optional = true }
+
+[dev-dependencies]
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+jpeg-encoder = "0.6"
+
+[profile.dev]
+debug = 0
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.fast]
+inherits = "release"
+opt-level = 2
+lto = false
+codegen-units = 64
+incremental = true
+strip = false
+debug = 0
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+
+[profile.wasm-release]
+inherits = "release"
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

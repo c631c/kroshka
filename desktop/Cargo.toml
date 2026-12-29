@@ -1,0 +1,27 @@
+[package]
+name = "kroshka-desktop"
+version = "0.3.0"
+edition = "2024"
+license = "MIT"
+description = "Настольное приложение для сжатия PDF, изображений и документов Office на базе kroshka"
+
+[[bin]]
+name = "Kroshka"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0"
+eframe = { version = "0.31", default-features = false, features = ["wgpu", "default_fonts"] }
+egui = "0.31"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "bmp", "tiff", "gif"] }
+kroshka = { path = "..", default-features = false, features = ["ultra", "media"] }
+rfd = "0.15"
+
+[dev-dependencies]
+zip = { version = "2.2", default-features = false, features = ["deflate"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true

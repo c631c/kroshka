@@ -1,0 +1,9 @@
+pub mod analyze;
+pub mod dedup;
+pub mod fast_load;
+pub mod font_opt;
+pub mod minify;
+pub mod strip;
+pub mod text_coalesce;
+pub mod vector_opt;
+pub mod writer;

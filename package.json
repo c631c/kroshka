@@ -1,0 +1,50 @@
+{
+  "name": "kroshka",
+  "version": "0.3.0",
+  "description": "Ultra-fast Rust and WebAssembly PDF compressor (pure-Rust SIMD JPX RDOQ/JPEG 2000, Wavelet Basis-Pursuit MRC inpainting, JBIG2 seam-carving & MSA refinement, mixed 1+2-byte VLC-CMap TrueType grammar coding, compressed object streams)",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./worker": "./dist/worker.js",
+    "./wasm": "./dist/kroshka.wasm"
+  },
+  "bin": {
+    "kroshka-wasm": "./dist/cli.mjs"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "pdf",
+    "compress",
+    "compression",
+    "optimizer",
+    "wasm",
+    "webassembly",
+    "rust",
+    "jbig2",
+    "mrc"
+  ],
+  "scripts": {
+    "build": "bash ./scripts/build-pkg.sh",
+    "build:native": "cargo build --release --features cli,ultra",
+    "install:cli": "cargo build --release --features cli,ultra && install -m 0755 target/release/kroshka \"$HOME/.local/bin/kroshka\"",
+    "pack:tgz": "npm run build && mkdir -p dist-pkg && npm pack --pack-destination ./dist-pkg",
+    "bench": "python3 ./scripts/bench.py",
+    "bench:quick": "python3 ./scripts/bench.py --quick",
+    "test:fast": "cargo test --profile fast --lib --tests",
+    "test": "node --test ./js/test.mjs"
+  }
+}

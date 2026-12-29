@@ -1,0 +1,10 @@
+target/
+/bench_out
+/bench_local
+/dist
+/dist-pkg
+/dist-win
+node_modules/
+*.compressed.pdf
+.DS_Store
+/-o
