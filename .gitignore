@@ -4,6 +4,7 @@ target/
 /dist
 /dist-pkg
 /dist-win
+/dist-release
 node_modules/
 *.compressed.pdf
 .DS_Store

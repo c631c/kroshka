@@ -4,6 +4,19 @@
 
 Kroshka compresses PDFs, videos, images and Office documents locally. The native CLI and desktop app support mixed batches. The WebAssembly package handles PDFs.
 
+## Download
+
+Get the app or the command-line tool from [Releases](https://github.com/c631c/kroshka/releases/latest). The app's interface is in Russian.
+
+| | App | Command line |
+| --- | --- | --- |
+| macOS 12 or later, Apple silicon | `Kroshka-…-macos-arm64.zip` | `kroshka-cli-…-macos-arm64.zip` |
+| Windows 10 or 11, 64-bit | `Kroshka-…-windows-x64.zip` | `kroshka-cli-…-windows-x64.zip` |
+
+The downloads are not signed with a developer certificate. On macOS, try to open the app once, then choose **Open Anyway** in System Settings → Privacy & Security. On Windows, choose **More info → Run anyway** if SmartScreen appears.
+
+To build all four yourself on an Apple silicon Mac, run `bash scripts/build-release.sh`.
+
 ## Default size goal
 
 Kroshka aims to save **80% of each file**. It measures the entire output against one fifth of the input, rounded down to whole bytes. The CLI reports `5x goal met` or `5x goal missed` per file. A miss can still produce a smaller, usable copy. Already compact files, small documents and lossless exports often miss.
